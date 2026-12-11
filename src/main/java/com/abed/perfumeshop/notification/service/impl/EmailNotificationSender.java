@@ -1,5 +1,7 @@
 package com.abed.perfumeshop.notification.service.impl;
 
+import com.abed.perfumeshop.branding.dto.BrandingDTO;
+import com.abed.perfumeshop.branding.service.BrandingService;
 import com.abed.perfumeshop.common.enums.NotificationType;
 import com.abed.perfumeshop.notification.dto.response.EmailNotificationDTO;
 import com.abed.perfumeshop.notification.dto.response.NotificationDTO;
@@ -18,6 +20,9 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 @Component
 @Slf4j
@@ -27,6 +32,7 @@ public class EmailNotificationSender implements NotificationSender {
     private final NotificationRepo notificationRepo;
     private final JavaMailSender mailSender;
     private final TemplateEngine templateEngine;
+    private final BrandingService brandingService;
 
     @Override
     @Async
@@ -65,12 +71,20 @@ public class EmailNotificationSender implements NotificationSender {
         );
 
         helper.setTo(emailNotificationDTO.getRecipient());
-        helper.setSubject(emailNotificationDTO.getSubject());
+        helper.setSubject(brandedSubject(emailNotificationDTO));
 
         // Use template if provided
         if (emailNotificationDTO.getTemplateName() != null){
+            Locale locale = templateLocale(emailNotificationDTO.getTemplateName());
+            BrandingDTO brand = brandingService.getBranding(locale);
+
+            Map<String, Object> variables = emailNotificationDTO.getTemplateVariables() != null
+                    ? new HashMap<>(emailNotificationDTO.getTemplateVariables())
+                    : new HashMap<>();
+            variables.put("brand", brand);
+
             Context context = new Context();
-            context.setVariables(emailNotificationDTO.getTemplateVariables());
+            context.setVariables(variables);
             String htmlContent = templateEngine.process(emailNotificationDTO.getTemplateName(), context);
             helper.setText(htmlContent , true);
         } else {
@@ -80,6 +94,24 @@ public class EmailNotificationSender implements NotificationSender {
 
         // Send email
         mailSender.send(mimeMessage);
+    }
+
+    private String brandedSubject(EmailNotificationDTO emailNotificationDTO) {
+        String subject = emailNotificationDTO.getSubject();
+        if (subject == null) {
+            return null;
+        }
+        String storeName = brandingService.getStoreName(templateLocale(emailNotificationDTO.getTemplateName()));
+        return subject
+                .replace("Perfume Shop", storeName)
+                .replace("Perfume Store", storeName);
+    }
+
+    private Locale templateLocale(String templateName) {
+        if (templateName != null && templateName.startsWith("ar/")) {
+            return Locale.forLanguageTag("ar");
+        }
+        return Locale.ENGLISH;
     }
 
     private void saveNotification(EmailNotificationDTO emailNotificationDTO) {

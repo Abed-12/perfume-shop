@@ -151,6 +151,18 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes>
+                    <!-- Defense in depth: secrets must never be packaged, even if copied back by mistake. -->
+                    <exclude>firebase-service-account.json</exclude>
+                    <exclude>**/firebase-service-account.json</exclude>
+                    <exclude>secrets/**</exclude>
+                    <exclude>config/branding.yml</exclude>
+                </excludes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

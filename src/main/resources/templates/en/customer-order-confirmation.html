@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Thank You for Your Order - Perfume Shop</title>
-        <style>
+        <title>Thank You for Your Order - [[${brand.name}]]</title>
+        <style th:inline="css">
             * {
                 margin: 0;
                 padding: 0;
@@ -26,7 +26,7 @@
                 box-shadow: 0 8px 24px rgba(139, 69, 19, 0.1);
             }
             .header {
-                background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+                background: linear-gradient(135deg, [[${brand.colors.background}]] 0%, [[${brand.colors.surface}]] 100%);
                 padding: 25px 20px;
                 text-align: center;
             }
@@ -35,7 +35,7 @@
                 margin-bottom: 8px;
             }
             .brand {
-                color: #d4af37;
+                color: [[${brand.colors.primary}]];
                 font-size: 22px;
                 font-weight: bold;
                 margin: 0;
@@ -70,7 +70,7 @@
             }
             .divider {
                 height: 2px;
-                background: linear-gradient(to right, transparent, #d4af37, transparent);
+                background: linear-gradient(to right, transparent, [[${brand.colors.primary}]], transparent);
                 margin: 25px 0;
             }
             .order-info {
@@ -86,7 +86,7 @@
                 font-size: 14px;
             }
             .order-info strong {
-                color: #8b4513;
+                color: [[${brand.colors.background}]];
             }
             .coupon-badge {
                 background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
@@ -103,7 +103,7 @@
                 display: inline-block;
                 margin: 20px auto;
                 padding: 14px 35px;
-                background: linear-gradient(135deg, #d4a373 0%, #b8956a 100%);
+                background: linear-gradient(135deg, [[${brand.colors.primary}]] 0%, [[${brand.colors.primaryDark}]] 100%);
                 color: #fff;
                 text-decoration: none;
                 border-radius: 8px;
@@ -118,7 +118,7 @@
             }
             .info-box {
                 background: #f8f9fa;
-                border-left: 4px solid #8b4513;
+                border-left: 4px solid [[${brand.colors.background}]];
                 padding: 18px 15px;
                 margin: 20px 0;
                 text-align: left;
@@ -130,12 +130,12 @@
                 line-height: 1.8;
             }
             .footer {
-                background: #2c2c2c;
+                background: [[${brand.colors.surface}]];
                 padding: 20px 15px;
                 text-align: center;
             }
             .footer-content {
-                color: #d4af37;
+                color: [[${brand.colors.primary}]];
                 font-size: 14px;
                 margin-bottom: 12px;
             }
@@ -147,22 +147,22 @@
             }
         </style>
     </head>
-    <body>
-        <div class="container">
-            <div class="header">
-                <div class="logo">🌸</div>
-                <h2 class="brand">Perfume Shop</h2>
+    <body th:style="|margin:0;padding:10px;background-color:#f5f1ed;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;|">
+        <div class="container" style="max-width:600px;margin:20px auto;background:#ffffff;border-radius:12px;overflow:hidden;">
+            <div class="header" th:style="|background:${brand.colors.background};background:linear-gradient(135deg, ${brand.colors.background} 0%, ${brand.colors.surface} 100%);padding:25px 20px;text-align:center;|">
+                <div class="logo" style="font-size:40px;line-height:1;margin-bottom:10px;">🌸</div>
+                <h2 class="brand" th:style="|color:${brand.colors.primary};font-size:22px;font-weight:bold;margin:0;letter-spacing:1.5px;|">[[${brand.name}]]</h2>
             </div>
 
-            <div class="content">
-                <div class="success-icon">✓</div>
+            <div class="content" style="padding:30px 20px;text-align:center;">
+                <div class="success-icon" style="font-size:50px;line-height:1;margin:0 auto 20px;">✓</div>
 
                 <h1>Your Order Has Been Received Successfully</h1>
 
-                <p class="greeting">Hello <strong th:text="${name}"></strong></p>
+                <p class="greeting" style="font-size:17px;color:#333;margin-bottom:18px;">Hello <strong th:text="${name}"></strong></p>
 
-                <p class="message">
-                    Thank you for your order from <br /> Perfume Shop ❤️<br />
+                <p class="message" style="font-size:15px;color:#555;line-height:1.7;margin-bottom:20px;">
+                    Thank you for your order from <br /> [[${brand.name}]] ❤️<br />
                     Your order has been received successfully and will be processed as soon as possible
                 </p>
 
@@ -170,19 +170,19 @@
                     🎉 Discount Code Applied Successfully
                 </div>
 
-                <div class="divider"></div>
+                <div class="divider" th:style="|height:2px;background:${brand.colors.primary};background:linear-gradient(to right, transparent, ${brand.colors.primary}, transparent);margin:25px 0;|"></div>
 
-                <div class="order-info">
+                <div class="order-info" style="background:#f8f9fa;padding:18px 15px;margin:20px 0;border-radius:8px;">
                     <p><strong>Order Number:</strong> <span th:text="${orderNumber}"></span></p>
                     <p><strong>Order Date:</strong> <span th:text="${#temporals.format(orderDate, 'dd/MM/yyyy HH:mm')}"></span></p>
                     <p><strong>Total Price:</strong> <span th:text="${totalPrice}"></span> JOD</p>
                 </div>
 
-                <a th:href="${trackingLink}" class="button">Track Your Order Now 📦</a>
+                <a th:href="${trackingLink}" class="button" th:style="|display:inline-block;margin:20px auto;padding:14px 35px;background:${brand.colors.primary};background:linear-gradient(135deg, ${brand.colors.primary} 0%, ${brand.colors.primaryDark} 100%);color:${brand.colors.primaryContrast};text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;|">Track Your Order Now 📦</a>
 
-                <div class="divider"></div>
+                <div class="divider" th:style="|height:2px;background:${brand.colors.primary};background:linear-gradient(to right, transparent, ${brand.colors.primary}, transparent);margin:25px 0;|"></div>
 
-                <div class="info-box">
+                <div class="info-box" th:style="|background:#f8f9fa;padding:18px 15px;margin:20px 0;|">
                     <p><strong>Important Information</strong></p>
                     <p>
                         We will contact you when your order is shipped<br />
@@ -192,17 +192,17 @@
                     </p>
                 </div>
 
-                <p class="message">
-                    Thank you for trusting<br /> <strong>Perfume Shop</strong> 🌸
+                <p class="message" style="font-size:15px;color:#555;line-height:1.7;margin-bottom:20px;">
+                    Thank you for trusting<br /> <strong>[[${brand.name}]]</strong> 🌸
                 </p>
             </div>
 
-            <div class="footer">
-                <p class="footer-content">
-                    <strong>Perfume Shop</strong> - Your Distinguished Perfumes
+            <div class="footer" th:style="|background-color:${brand.colors.surface};padding:20px 15px;text-align:center;|">
+                <p class="footer-content" th:style="|color:${brand.colors.primary};font-size:14px;margin-bottom:12px;|">
+                    <strong>[[${brand.name}]]</strong> - Your Distinguished Perfumes
                 </p>
-                <p class="copyright">
-                    © <span th:text="${T(java.time.Year).now().value}"></span> Perfume Shop<br />
+                <p class="copyright" style="color:#999;font-size:11px;margin-top:12px;line-height:1.6;">
+                    © <span th:text="${T(java.time.Year).now().value}"></span> [[${brand.name}]]<br />
                     All Rights Reserved
                 </p>
             </div>

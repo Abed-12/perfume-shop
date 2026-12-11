@@ -1,5 +1,6 @@
 package com.abed.perfumeshop.order.service.impl;
 
+import com.abed.perfumeshop.branding.service.BrandingService;
 import com.abed.perfumeshop.common.enums.CancellationSource;
 import com.abed.perfumeshop.common.enums.NotificationType;
 import com.abed.perfumeshop.common.enums.OrderStatus;
@@ -53,15 +54,10 @@ public class GuestOrderServiceImpl implements GuestOrderService {
     private final OrderInventoryHelper orderInventoryHelper;
     private final NotificationSenderFacade notificationSenderFacade;
     private final MessageSource messageSource;
+    private final BrandingService brandingService;
 
     @Value("${order.tracking.link.guest}")
     private String guestTrackingLink;
-
-    @Value("${notification.image.new-order}")
-    private String newOrderImageUrl;
-
-    @Value("${notification.image.cancelled}")
-    private String cancelledImageUrl;
 
     @Override
     @Transactional
@@ -117,7 +113,7 @@ public class GuestOrderServiceImpl implements GuestOrderService {
                         "orderNumber", order.getOrderNumber(),
                         "email", createGuestOrderRequest.getEmail()
                 ))
-                .imageUrl(newOrderImageUrl)
+                .imageUrl(brandingService.getNewOrderImage())
                 .type(NotificationType.PUSH)
                 .build();
 
@@ -204,7 +200,7 @@ public class GuestOrderServiceImpl implements GuestOrderService {
                         "orderNumber", order.getOrderNumber(),
                         "email", guestOrder.getEmail()
                 ))
-                .imageUrl(cancelledImageUrl)
+                .imageUrl(brandingService.getCancelledImage())
                 .type(NotificationType.PUSH)
                 .build();
 

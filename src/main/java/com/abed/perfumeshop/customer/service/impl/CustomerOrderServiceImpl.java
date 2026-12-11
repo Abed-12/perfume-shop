@@ -1,5 +1,6 @@
 package com.abed.perfumeshop.customer.service.impl;
 
+import com.abed.perfumeshop.branding.service.BrandingService;
 import com.abed.perfumeshop.common.dto.response.PageResponse;
 import com.abed.perfumeshop.common.enums.*;
 import com.abed.perfumeshop.common.exception.BadRequestException;
@@ -68,15 +69,10 @@ public class CustomerOrderServiceImpl implements CustomerOrderService {
     private final OrderInventoryHelper orderInventoryHelper;
     private final NotificationSenderFacade notificationSenderFacade;
     private final MessageSource messageSource;
+    private final BrandingService brandingService;
 
     @Value("${order.tracking.link.customer}")
     private String customerTrackingLink;
-
-    @Value("${notification.image.new-order}")
-    private String newOrderImageUrl;
-
-    @Value("${notification.image.cancelled}")
-    private String cancelledImageUrl;
 
     @Override
     @Transactional
@@ -155,7 +151,7 @@ public class CustomerOrderServiceImpl implements CustomerOrderService {
                 ))
                 .order(order)
                 .data(Map.of("orderNumber", order.getOrderNumber()))
-                .imageUrl(newOrderImageUrl)
+                .imageUrl(brandingService.getNewOrderImage())
                 .type(NotificationType.PUSH)
                 .build();
 
@@ -328,7 +324,7 @@ public class CustomerOrderServiceImpl implements CustomerOrderService {
                 ))
                 .order(order)
                 .data(Map.of("orderNumber", order.getOrderNumber()))
-                .imageUrl(cancelledImageUrl)
+                .imageUrl(brandingService.getCancelledImage())
                 .type(NotificationType.PUSH)
                 .build();
 

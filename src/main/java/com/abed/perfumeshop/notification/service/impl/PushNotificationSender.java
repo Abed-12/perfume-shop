@@ -1,5 +1,6 @@
 package com.abed.perfumeshop.notification.service.impl;
 
+import com.abed.perfumeshop.branding.service.BrandingService;
 import com.abed.perfumeshop.common.enums.NotificationType;
 import com.abed.perfumeshop.notification.dto.response.NotificationDTO;
 import com.abed.perfumeshop.notification.dto.response.PushNotificationDTO;
@@ -29,6 +30,7 @@ public class PushNotificationSender implements NotificationSender {
     private final DeviceTokenRepo deviceTokenRepo;
     private final NotificationRepo notificationRepo;
     private final UserNotificationRepo userNotificationRepo;
+    private final BrandingService brandingService;
 
     @Override
     @Async
@@ -104,12 +106,18 @@ public class PushNotificationSender implements NotificationSender {
             PushNotificationDTO pushNotificationDTO
     ) {
         try {
+            Map<String, String> data = pushNotificationDTO.getData() != null
+                    ? new HashMap<>(pushNotificationDTO.getData())
+                    : new HashMap<>();
+            String icon = brandingService.getFaviconUrl();
+            if (icon != null) {
+                data.putIfAbsent("icon", icon);
+            }
+
             Message message = Message.builder()
                     .setToken(token)
                     .setNotification(notification)
-                    .putAllData(pushNotificationDTO.getData() != null
-                            ? pushNotificationDTO.getData()
-                            : new HashMap<>())
+                    .putAllData(data)
                     .build();
 
             // Send push
@@ -117,6 +125,8 @@ public class PushNotificationSender implements NotificationSender {
         } catch (FirebaseMessagingException e) {
             log.error("Failed to send notification to token: {}, error: {}",
                     token, e.getMessagingErrorCode(), e);
+        } catch (Exception e) {
+            log.error("Unexpected error sending push to token: {}", token, e);
         }
     }
 

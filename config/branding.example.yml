@@ -1,0 +1,46 @@
+# Vendor-only branding for this deployment.
+# Copy to config/branding.yml (git-ignored) and edit.
+# On Render, upload the edited file as a Secret File: /etc/secrets/branding.yml
+branding:
+  name:
+    ar: "متجر العطور"
+    en: "Perfume Shop"
+  tagline:
+    ar: "عطور فاخرة بثبات طويل"
+    en: "Luxury perfumes with lasting scents"
+  logo-url: ""
+  favicon-url: ""
+  og-image: ""
+  colors:
+    primary: "#D4AF37"
+    primary-contrast: "#000000"
+    secondary: "#F4D03F"
+    accent: "#F4D03F"
+    background: "#000000"
+    surface: "#1A1A1A"
+    text: "#FFFFFF"
+    text-muted: "rgba(255,255,255,0.65)"
+    border: "rgba(212,175,55,0.35)"
+    primary-dark: "#8B6F47"
+    light-background: "#FFFFFF"
+  contact:
+    email: "owner@example.com"
+    phone: "+962 7 9999 9999"
+    address:
+      ar: "عمان، الأردن"
+      en: "Amman, Jordan"
+  social:
+    facebook: ""
+    instagram: ""
+    whatsapp: ""
+  seo:
+    # Optional page-title/meta overrides. Leave empty to reuse name and tagline.
+    title:
+      ar: ""
+      en: ""
+    description:
+      ar: ""
+      en: ""
+  notification:
+    new-order-image: "https://cdn-icons-png.flaticon.com/512/4304/4304282.png"
+    cancelled-image: "https://cdn-icons-png.flaticon.com/512/17050/17050517.png"
