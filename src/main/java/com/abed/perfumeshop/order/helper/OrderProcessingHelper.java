@@ -33,9 +33,9 @@ public class OrderProcessingHelper {
                     .orElseThrow(() -> new NotFoundException("item.not.found"));
 
             // Get specific size item price
-            ItemPrice itemPrice = itemPriceRepo.findByItemIdAndPerfumeSizeAndIsActiveTrue(
+            ItemPrice itemPrice = itemPriceRepo.findByItemIdAndSizeMlAndIsActiveTrue(
                     item.getId(),
-                    itemRequest.getPerfumeSize()
+                    itemRequest.getSizeMl()
             ).orElseThrow(() -> new NotFoundException("item.price.not.found"));
 
             // Validate availability
@@ -48,7 +48,7 @@ public class OrderProcessingHelper {
             OrderItem orderItem = OrderItem.builder()
                     .quantity(itemRequest.getQuantity())
                     .unitPrice(itemPrice.getPrice())
-                    .perfumeSize(itemRequest.getPerfumeSize())
+                    .sizeMl(itemRequest.getSizeMl())
                     .order(order)
                     .item(item)
                     .build();
@@ -75,7 +75,7 @@ public class OrderProcessingHelper {
                     "item.insufficient.stock",
                     new Object[]{
                             item.getName(),
-                            itemPrice.getPerfumeSize(),
+                            itemPrice.getSizeMl(),
                             itemPrice.getQuantity(),
                             requestedQuantity
                     }

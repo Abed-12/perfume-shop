@@ -1,7 +1,6 @@
 package com.abed.perfumeshop.Item.repo;
 
 import com.abed.perfumeshop.Item.entity.ItemPrice;
-import com.abed.perfumeshop.common.enums.PerfumeSize;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -32,7 +31,7 @@ public interface ItemPriceRepo extends JpaRepository<ItemPrice, Long> {
 
     List<ItemPrice> findByItemIdAndIsActiveTrue(Long itemId);
 
-    Optional<ItemPrice> findByItemIdAndPerfumeSizeAndIsActiveTrue(Long itemId, PerfumeSize perfumeSize);
+    Optional<ItemPrice> findByItemIdAndSizeMlAndIsActiveTrue(Long itemId, Integer sizeMl);
 
-    Optional<ItemPrice> findFirstByItemIdAndPerfumeSizeOrderByEffectiveFromDesc(Long itemId, PerfumeSize perfumeSize);
+    Optional<ItemPrice> findFirstByItemIdAndSizeMlOrderByEffectiveFromDesc(Long itemId, Integer sizeMl);
 }

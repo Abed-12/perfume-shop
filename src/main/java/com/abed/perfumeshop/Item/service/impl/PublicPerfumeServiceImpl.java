@@ -74,7 +74,7 @@ public class PublicPerfumeServiceImpl implements PublicPerfumeService {
                 .findByItemIdAndIsActiveTrue(item.getId())
                 .stream()
                 .map(itemPrice -> PerfumeDetailDTO.SizeOptionDTO.builder()
-                        .size(itemPrice.getPerfumeSize())
+                        .sizeMl(itemPrice.getSizeMl())
                         .price(itemPrice.getPrice())
                         .quantity(itemPrice.getQuantity())
                         .available(itemPrice.getQuantity() > 0)

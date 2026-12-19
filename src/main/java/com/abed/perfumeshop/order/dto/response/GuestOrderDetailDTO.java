@@ -1,7 +1,6 @@
 package com.abed.perfumeshop.order.dto.response;
 
 import com.abed.perfumeshop.common.enums.Governorate;
-import com.abed.perfumeshop.common.enums.PerfumeSize;
 import lombok.Builder;
 import lombok.Data;
 
@@ -55,7 +54,7 @@ public class GuestOrderDetailDTO {
         private Map<String, String> translatedName;
         private String brand;
         private Integer quantity;
-        private PerfumeSize size;
+        private Integer sizeMl;
         private BigDecimal unitPrice;
         private BigDecimal subtotal;
         private String primaryImageUrl;

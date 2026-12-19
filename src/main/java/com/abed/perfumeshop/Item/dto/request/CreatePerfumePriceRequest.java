@@ -1,6 +1,6 @@
 package com.abed.perfumeshop.Item.dto.request;
 
-import com.abed.perfumeshop.common.enums.PerfumeSize;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -12,7 +12,9 @@ import java.math.BigDecimal;
 public class CreatePerfumePriceRequest {
 
     @NotNull(message = "{perfume.size.required}")
-    private PerfumeSize perfumeSize;
+    @Min(value = 1, message = "{perfume.size.min}")
+    @Max(value = 1000, message = "{perfume.size.max}")
+    private Integer sizeMl;
 
     @NotNull(message = "{perfume.price.required}")
     @Positive(message = "{perfume.price.positive}")

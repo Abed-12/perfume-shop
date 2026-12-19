@@ -37,7 +37,7 @@ public class OrderInventoryHelper {
 
             // Find the specific size that was ordered
             ItemPrice itemPrice = itemPriceRepo
-                    .findFirstByItemIdAndPerfumeSizeOrderByEffectiveFromDesc(item.getId(), orderItem.getPerfumeSize())
+                    .findFirstByItemIdAndSizeMlOrderByEffectiveFromDesc(item.getId(), orderItem.getSizeMl())
                     .orElseThrow(() -> new NotFoundException("itemPrice.not.found"));
 
             // Add back the ordered quantity to inventory

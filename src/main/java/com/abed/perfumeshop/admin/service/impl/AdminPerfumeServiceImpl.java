@@ -8,7 +8,6 @@ import com.abed.perfumeshop.admin.helper.AdminHelper;
 import com.abed.perfumeshop.admin.service.AdminPerfumeService;
 import com.abed.perfumeshop.common.dto.response.PageResponse;
 import com.abed.perfumeshop.common.enums.PerfumeSeason;
-import com.abed.perfumeshop.common.enums.PerfumeSize;
 import com.abed.perfumeshop.common.enums.PerfumeType;
 import com.abed.perfumeshop.common.exception.*;
 import lombok.RequiredArgsConstructor;
@@ -91,7 +90,7 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
                 .map(priceRequest -> ItemPrice.builder()
                         .price(priceRequest.getPrice())
                         .quantity(priceRequest.getQuantity())
-                        .perfumeSize(priceRequest.getPerfumeSize())
+                        .sizeMl(priceRequest.getSizeMl())
                         .item(item)
                         .build())
                 .toList();
@@ -178,14 +177,14 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
         perfume.setPerfumeSeasons(perfumeSeasons);
 
         // Track processed sizes to identify removed ones later
-        Set<PerfumeSize> processedSizes = new HashSet<>();
+        Set<Integer> processedSizes = new HashSet<>();
 
         // Process each price in the request
         for (UpdatePerfumePriceRequest priceRequest : updatePerfumeRequest.getPrices()) {
             // Check if active price exists for this size
-            Optional<ItemPrice> existingActivePrice = itemPriceRepo.findByItemIdAndPerfumeSizeAndIsActiveTrue(
+            Optional<ItemPrice> existingActivePrice = itemPriceRepo.findByItemIdAndSizeMlAndIsActiveTrue(
                     item.getId(),
-                    priceRequest.getPerfumeSize()
+                    priceRequest.getSizeMl()
             );
 
             if (existingActivePrice.isPresent()) {
@@ -210,7 +209,7 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
                     ItemPrice itemPrice = ItemPrice.builder()
                             .price(priceRequest.getPrice())
                             .quantity(priceRequest.getQuantity())
-                            .perfumeSize(priceRequest.getPerfumeSize())
+                            .sizeMl(priceRequest.getSizeMl())
                             .isActive(priceRequest.getIsActive())
                             .item(item)
                             .build();
@@ -226,20 +225,20 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
                 ItemPrice newPrice = ItemPrice.builder()
                         .price(priceRequest.getPrice())
                         .quantity(priceRequest.getQuantity())
-                        .perfumeSize(priceRequest.getPerfumeSize())
+                        .sizeMl(priceRequest.getSizeMl())
                         .isActive(priceRequest.getIsActive())
                         .item(item)
                         .build();
                 itemPriceRepo.save(newPrice);
             }
 
-            processedSizes.add(priceRequest.getPerfumeSize());
+            processedSizes.add(priceRequest.getSizeMl());
         }
 
         // Deactivate sizes that are no longer in the request
         List<ItemPrice> currentActivePrices = itemPriceRepo.findByItemIdAndIsActiveTrue(item.getId());
         for (ItemPrice currentPrice : currentActivePrices) {
-            if (!processedSizes.contains(currentPrice.getPerfumeSize())) {
+            if (!processedSizes.contains(currentPrice.getSizeMl())) {
                 currentPrice.setEffectiveTo(LocalDateTime.now());
                 currentPrice.setIsActive(false);
                 itemPriceRepo.save(currentPrice);
@@ -504,12 +503,12 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
         }
 
         // Validate no duplicate perfume sizes
-        Set<PerfumeSize> uniqueSizes = new HashSet<>();
+        Set<Integer> uniqueSizes = new HashSet<>();
         for (CreatePerfumePriceRequest price : createPerfumeRequest.getPrices()) {
-            if (!uniqueSizes.add(price.getPerfumeSize())) {
+            if (!uniqueSizes.add(price.getSizeMl())) {
                 throw new ValidationException(
                         "perfume.prices.duplicate.size",
-                        new Object[]{price.getPerfumeSize().name()}
+                        new Object[]{price.getSizeMl()}
                 );
             }
         }
@@ -541,18 +540,18 @@ public class AdminPerfumeServiceImpl implements AdminPerfumeService {
             if (Boolean.TRUE.equals(price.getIsActive()) && price.getQuantity() == 0) {
                 throw new ValidationException(
                         "perfume.price.active.requires.quantity",
-                        new Object[]{price.getPerfumeSize().name()}
+                        new Object[]{price.getSizeMl()}
                 );
             }
         }
 
         // Validate no duplicate perfume sizes
-        Set<PerfumeSize> uniqueSizes = new HashSet<>();
+        Set<Integer> uniqueSizes = new HashSet<>();
         for (UpdatePerfumePriceRequest price : request.getPrices()) {
-            if (!uniqueSizes.add(price.getPerfumeSize())) {
+            if (!uniqueSizes.add(price.getSizeMl())) {
                 throw new ValidationException(
                         "perfume.prices.duplicate.size",
-                        new Object[]{price.getPerfumeSize().name()}
+                        new Object[]{price.getSizeMl()}
                 );
             }
         }

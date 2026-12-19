@@ -1,7 +1,6 @@
 package com.abed.perfumeshop.Item.dto.response;
 
 import com.abed.perfumeshop.common.enums.PerfumeSeason;
-import com.abed.perfumeshop.common.enums.PerfumeSize;
 import com.abed.perfumeshop.common.enums.PerfumeType;
 import lombok.Builder;
 import lombok.Data;
@@ -33,7 +32,7 @@ public class PerfumeDetailDTO {
     @Data
     @Builder
     public static class SizeOptionDTO {
-        private PerfumeSize size;
+        private Integer sizeMl;
         private BigDecimal price;
         private Integer quantity;
         private Boolean available;
